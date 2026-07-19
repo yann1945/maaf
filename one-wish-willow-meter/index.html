@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#7a0f10" />
+  <meta name="description" content="One Wish Willow Meter — buka kotaknya, buat satu permintaan, potek rantingnya, dan lihat seberapa beruntung (atau sial) kamu. Terinspirasi film Obsession." />
+  <title>One Wish Willow Meter · Obsession</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Special+Elite&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- film grain + vignette overlays -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="dust" id="dust" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <span class="brand">Yind Cati<span class="brand-dot">·</span>presents</span>
+    <span class="brand-movie">OBSESSION</span>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- ===================== SCENE 1: INTRO / BOX ===================== -->
+    <section class="scene scene--intro is-active" id="scene-intro" aria-label="Buka kotak">
+      <div class="intro-inner">
+        <p class="kicker">Kamu hanya dapat satu permintaan</p>
+        <h1 class="title">
+          <span class="title-line1">ONE&nbsp;WISH</span>
+          <span class="title-line2">WILLOW</span>
+        </h1>
+        <p class="subtitle">Buka kotaknya. Ucapkan hasratmu. Lalu&hellip; <b>potek</b>.</p>
+
+        <div class="box-wrap" id="boxWrap" role="button" tabindex="0" aria-label="Buka kotak One Wish Willow">
+          <div class="box" id="box">
+            <div class="box-lid" id="boxLid">
+              <div class="box-face box-face--top">
+                <span class="box-amaze">Amaze your friends!</span>
+                <span class="box-logo">ONE WISH WILLOW</span>
+                <span class="box-only">You only get ONE WISH</span>
+              </div>
+            </div>
+            <div class="box-body">
+              <div class="box-face box-face--front">
+                <span class="box-crack">✦ crack! ✦</span>
+              </div>
+            </div>
+            <div class="box-inside" id="boxInside">
+              <div class="willow-peek" id="willowPeek"></div>
+            </div>
+            <div class="box-glow" aria-hidden="true"></div>
+          </div>
+          <div class="box-shadow" aria-hidden="true"></div>
+        </div>
+
+        <button class="btn btn--primary" id="openBtn">Buka Kotak</button>
+        <p class="hint" id="introHint">Ketuk kotaknya untuk membuka</p>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 2: WISH ===================== -->
+    <section class="scene scene--wish" id="scene-wish" aria-label="Buat permintaan" hidden>
+      <div class="wish-inner">
+        <p class="kicker">Willow telah bangun</p>
+        <h2 class="scene-title">Ucapkan Satu Permintaan</h2>
+        <p class="scene-sub">Tatap rantingnya, bisikkan hasrat terdalammu. Willow hanya mengabulkan sekali.</p>
+
+        <div class="willow-hero" id="willowHero" aria-hidden="true"></div>
+
+        <form class="wish-form" id="wishForm" autocomplete="off">
+          <label class="sr-only" for="wishInput">Permintaanmu</label>
+          <input class="wish-input" id="wishInput" name="wish" type="text" maxlength="120"
+                 placeholder="Aku ingin&hellip;" />
+          <button class="btn btn--primary" id="wishBtn" type="submit">Kunci Permintaan</button>
+        </form>
+        <p class="hint" id="wishHint">Tulis apa saja &mdash; atau biarkan takdir yang memilih.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 3: BREAK / POTEK ===================== -->
+    <section class="scene scene--break" id="scene-break" aria-label="Potek rantingnya" hidden>
+      <div class="break-inner">
+        <p class="kicker">Saatnya menyegel takdir</p>
+        <h2 class="scene-title">Potek Rantingnya</h2>
+        <p class="scene-sub">Tekan &amp; tahan ranting sampai <b>CRACK!</b> &mdash; jangan lepas sebelum patah.</p>
+
+        <div class="break-zone" id="breakZone" role="button" tabindex="0"
+             aria-label="Tekan dan tahan untuk mematahkan ranting">
+          <div class="willow-break" id="willowBreak">
+            <div class="willow-half willow-half--left" id="halfLeft"></div>
+            <div class="willow-half willow-half--right" id="halfRight"></div>
+          </div>
+          <div class="tension-track" aria-hidden="true">
+            <div class="tension-fill" id="tensionFill"></div>
+          </div>
+          <div class="crack-flash" id="crackFlash" aria-hidden="true">CRACK!</div>
+          <div class="spark-layer" id="sparkLayer" aria-hidden="true"></div>
+        </div>
+        <p class="hint" id="breakHint">Tekan &amp; tahan &mdash; makin lama, makin dekat takdirmu.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 4: METER / RESULT ===================== -->
+    <section class="scene scene--meter" id="scene-meter" aria-label="Meter keberuntungan" hidden>
+      <div class="meter-inner">
+        <p class="kicker" id="meterKicker">Willow telah bicara&hellip;</p>
+        <h2 class="scene-title">Meter Takdir</h2>
+
+        <div class="gauge-wrap">
+          <svg class="gauge" id="gauge" viewBox="0 0 300 172" role="img" aria-label="Meter keberuntungan">
+            <defs>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#4a0d0e" />
+                <stop offset="25%" stop-color="#a11d1f" />
+                <stop offset="50%" stop-color="#e7c76b" />
+                <stop offset="75%" stop-color="#5db06a" />
+                <stop offset="100%" stop-color="#2f7d4a" />
+              </linearGradient>
+            </defs>
+            <!-- track -->
+            <path class="gauge-track" d="M 24 150 A 126 126 0 0 1 276 150" />
+            <!-- colored arc -->
+            <path class="gauge-arc" d="M 24 150 A 126 126 0 0 1 276 150" />
+            <!-- ticks injected by JS -->
+            <g id="gaugeTicks"></g>
+            <!-- needle -->
+            <g class="needle" id="needle" transform="rotate(-90 150 150)">
+              <line x1="150" y1="150" x2="150" y2="40" />
+              <circle cx="150" cy="150" r="10" class="needle-hub" />
+            </g>
+          </svg>
+          <div class="gauge-value" id="gaugeValue">0</div>
+          <div class="gauge-label" id="gaugeLabel">&nbsp;</div>
+        </div>
+
+        <div class="result-card" id="resultCard">
+          <p class="result-verdict" id="resultVerdict">&nbsp;</p>
+          <p class="result-wish" id="resultWish"></p>
+          <p class="result-omen" id="resultOmen">&nbsp;</p>
+        </div>
+
+        <div class="meter-actions">
+          <button class="btn btn--primary" id="againBtn">Coba Lagi</button>
+          <button class="btn btn--ghost" id="shareBtn">Salin Hasil</button>
+        </div>
+        <p class="hint" id="shareHint" aria-live="polite">&nbsp;</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Spark the middle &amp; break in half</span>
+    <span class="footer-sep">·</span>
+    <span>An <b>OBSESSION</b> fan experience</span>
+  </footer>
+
+  <button class="sound-toggle" id="soundToggle" aria-pressed="true" title="Suara">
+    <span class="sound-on">♪ Suara</span>
+    <span class="sound-off">♪̸ Bisu</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
